@@ -87,6 +87,11 @@ app.use(cors());
 // 静态文件服务 - 提供 images 目录下的文件
 app.use('/images', express.static(imagesDir));
 
+// 健康检查接口
+app.get('/health', (req, res) => {
+    res.json({ success: true, message: '服务器运行正常' });
+});
+
 // 获取已保存的图片列表
 app.get('/api/images', (req, res) => {
     fs.readdir(imagesDir, (err, files) => {
@@ -578,13 +583,29 @@ app.get('/health', (req, res) => {
 });
 
 // 启动服务器
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
+    // 获取本机IP地址
+    const os = require('os');
+    const interfaces = os.networkInterfaces();
+    let localIP = 'localhost';
+    
+    for (const name of Object.keys(interfaces)) {
+        for (const iface of interfaces[name]) {
+            // 跳过内部和非IPv4地址
+            if (iface.family === 'IPv4' && !iface.internal) {
+                localIP = iface.address;
+                break;
+            }
+        }
+    }
+    
     console.log('\n╔════════════════════════════════════════╗');
     console.log('║    🦷 口腔图片分类系统已启动 🦷        ║');
     console.log('╚════════════════════════════════════════╝\n');
-    console.log(`✅ 服务器运行在: http://localhost:${PORT}`);
+    console.log(`✅ 本地访问: http://localhost:${PORT}`);
+    console.log(`🌐 远程访问: http://${localIP}:${PORT}`);
     console.log(`📂 图片保存目录: ${imagesDir}`);
-    console.log(`🌐 访问地址: file://${__dirname}/index.html`);
+    console.log(`📄 前端文件: file://${__dirname}/index.html`);
     console.log('\n可以在浏览器中打开上述地址使用系统\n');
 });
 

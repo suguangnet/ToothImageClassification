@@ -28,8 +28,8 @@ const classificationOrder = [
     '10', '13', '14', '15', '16', '17', '18', '19', '20', '21'
 ];
 
-// API 基础 URL
-const API_BASE_URL = 'http://localhost:3000';
+// API 基础 URL - 使用当前访问的主机和端口
+const API_BASE_URL = `http://${window.location.hostname}:3000`;
 
 // 图片分类存储（格式：{分类ID: [图片对象数组]}）
 let classifiedImages = {};
