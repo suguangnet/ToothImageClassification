@@ -229,7 +229,10 @@ async function classifyFiles(files) {
             // 每上传一个文件后，更新进度为已上传的个数
             const currentProgress = Math.round(((i + 1) / files.length) * 50);
             updateProgress(currentProgress, `正在上传文件...`, '', i + 1, files.length);
-            console.log('✅ 图片上传成功：' + uploadData.file.originalName);
+            console.log(`✅ 第 ${i + 1} 张上传成功：${uploadData.file.originalName}`);
+            
+            // 添加一个小延迟，确保浏览器能得以渲染更新
+            await new Promise(resolve => setTimeout(resolve, 100));
         }
 
         // 更新进度为50%
