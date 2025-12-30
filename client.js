@@ -455,7 +455,11 @@ function updateProgress(percent, message = '', result = '', currentFile = 0, tot
     if (totalFiles > 0) {
         // 下方添加"第X张/总共Y张"的提示
         let messageContent = message || '正在处理中...';
-        progressMessage.innerHTML = `<div style="margin-bottom: 8px;">${messageContent}</div><div style="font-size: 0.9em; color: #999;">📸 第 <span style="color: #667eea; font-weight: bold;">${currentFile}</span> 张 / 总共 <span style="color: #667eea; font-weight: bold;">${totalFiles}</span> 张</div>`;
+        // 使用innerHTML更新，然后强制刷新测量
+        let htmlContent = `<div style="margin-bottom: 8px;">${messageContent}</div><div style="font-size: 0.9em; color: #999;">📸 第 <span style="color: #667eea; font-weight: bold;">${currentFile}</span> 张 / 总共 <span style="color: #667eea; font-weight: bold;">${totalFiles}</span> 张</div>`;
+        progressMessage.innerHTML = htmlContent;
+        // 强制渲染 - 帮助浏览器退出批量更新模式
+        progressMessage.offsetHeight;
     } else if (message) {
         progressMessage.textContent = message;
     }
