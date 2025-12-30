@@ -204,9 +204,9 @@ async function classifyFiles(files) {
             // 主动传正常的原始文件名（不会被错誤编码）
             formData.append('originalFilename', fileObj.file.name);
 
-            // 更新进度
+            // 更新进度 - 添加当前文件数
             const uploadProgress = Math.round((i / files.length) * 50);
-            updateProgress(uploadProgress, `正在上传文件 (${i + 1}/${files.length})...`);
+            updateProgress(uploadProgress, `正在上传文件...`, '', i + 1, files.length);
 
             const uploadResponse = await fetch(`${API_BASE_URL}/upload`, {
                 method: 'POST',
@@ -429,7 +429,7 @@ function showProgress(show) {
 }
 
 // 更新进度
-function updateProgress(percent, message = '', result = '') {
+function updateProgress(percent, message = '', result = '', currentFile = 0, totalFiles = 0) {
     const progressOverlay = document.getElementById('progressOverlay');
     const progressPercent = document.getElementById('progressPercent');
     const progressMessage = document.getElementById('progressMessage');
@@ -443,9 +443,14 @@ function updateProgress(percent, message = '', result = '') {
     const degree = (percent / 100) * 360;
     progressCircle.style.setProperty('--progress', degree + 'deg');
     
-    // 更新消息
+    // 更新消息 - 如果提供了文件计数，添加进度提示
     if (message) {
-        progressMessage.textContent = message;
+        if (currentFile > 0 && totalFiles > 0) {
+            // 添加"第X张/总共Y张"的提示
+            progressMessage.innerHTML = `<div style="margin-bottom: 8px;">${message}</div><div style="font-size: 0.9em; color: #999;">📸 第 <span style="color: #667eea; font-weight: bold;">${currentFile}</span> 张 / 总共 <span style="color: #667eea; font-weight: bold;">${totalFiles}</span> 张</div>`;
+        } else {
+            progressMessage.textContent = message;
+        }
     }
     
     // 如果是100%，显示结果
