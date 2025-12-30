@@ -418,6 +418,94 @@
             border-top: 1px solid rgba(102, 126, 234, 0.3);
         }
 
+        /* 上传进度条样式 */
+        .progress-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .progress-overlay.show {
+            display: flex;
+        }
+
+        .progress-container {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            min-width: 300px;
+        }
+
+        .progress-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: conic-gradient(
+                #667eea 0deg,
+                #667eea var(--progress),
+                #e0e0e0 var(--progress),
+                #e0e0e0 360deg
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .progress-circle::after {
+            content: '';
+            position: absolute;
+            width: 108px;
+            height: 108px;
+            border-radius: 50%;
+            background: white;
+        }
+
+        .progress-text {
+            position: absolute;
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #667eea;
+            z-index: 1;
+        }
+
+        .progress-label {
+            color: #333;
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+
+        .progress-message {
+            color: #666;
+            font-size: 0.95em;
+            margin-bottom: 20px;
+        }
+
+        .progress-result {
+            max-height: 200px;
+            overflow-y: auto;
+            background: #f8f9ff;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: left;
+            font-size: 0.9em;
+            color: #333;
+        }
+
         @media (max-width: 768px) {
             .main-content {
                 grid-template-columns: 1fr;
@@ -479,6 +567,18 @@
             <span class="modal-close" onclick="closeImageModal()">&times;</span>
             <img id="modalImage" class="modal-image" src="" alt="">
             <p id="modalInfo" style="color: #333; text-align: center;"></p>
+        </div>
+    </div>
+
+    <!-- 上传进度条 -->
+    <div id="progressOverlay" class="progress-overlay">
+        <div class="progress-container">
+            <div class="progress-circle">
+                <div class="progress-text" id="progressPercent">0%</div>
+            </div>
+            <div class="progress-label">\u4e0a传中...</div>
+            <div class="progress-message" id="progressMessage">正在上传文件...</div>
+            <div class="progress-result" id="progressResult" style="display: none;"></div>
         </div>
     </div>
 

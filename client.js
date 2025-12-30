@@ -190,17 +190,23 @@ function processFiles(files) {
 async function classifyFiles(files) {
     if (files.length === 0) return;
 
-// ... existing code ...
+    // 显示进度条
+    showProgress(true);
     showStatus('📤 正在上传图片...', 'info');
 
     try {
         // 第一步：上传图片到服务器
         const uploadedFiles = [];  // {filename: , originalName: , safeKey: }
-        for (const fileObj of files) {
+        for (let i = 0; i < files.length; i++) {
+            const fileObj = files[i];
             const formData = new FormData();
             formData.append('file', fileObj.file);
             // 主动传正常的原始文件名（不会被错誤编码）
             formData.append('originalFilename', fileObj.file.name);
+
+            // 更新进度
+            const uploadProgress = Math.round((i / files.length) * 50);
+            updateProgress(uploadProgress, `正在上传文件 (${i + 1}/${files.length})...`);
 
             const uploadResponse = await fetch(`${API_BASE_URL}/upload`, {
                 method: 'POST',
@@ -211,6 +217,7 @@ async function classifyFiles(files) {
             
             if (!uploadData.success) {
                 showStatus('❌ 图片上传失败：' + uploadData.message, 'error');
+                showProgress(false);
                 return;
             }
             
@@ -223,6 +230,8 @@ async function classifyFiles(files) {
             console.log('✅ 图片上传成功：' + uploadData.file.originalName);
         }
 
+        // 更新进度为50%
+        updateProgress(50, '图片上传完成，正在分类...');
         showStatus('🤖 正在进行自动分类...', 'info');
 
         // 第二步：构建分类请求
@@ -247,6 +256,9 @@ async function classifyFiles(files) {
 
         console.log('响应状态:', classifyResponse.status);
 
+        // 更新进度为75%
+        updateProgress(75, '分类处理中...');
+
         const classifyData = await classifyResponse.json();
         
         console.log('响应数据:', classifyData);
@@ -254,6 +266,7 @@ async function classifyFiles(files) {
         if (!classifyData.success) {
             showStatus('❌ 自动分类失败：' + classifyData.message, 'error');
             console.error('分类失败的详细信息:', classifyData);
+            showProgress(false);
             return;
         }
 
@@ -309,11 +322,20 @@ async function classifyFiles(files) {
 
         // 重新渲染格子
         renderClassificationGrid();
+        
+        // 更新进度为100%
+        updateProgress(100, '✅ 分类完成！', jsonOutput);
         showStatus(`✅ 自动分类完成，已添加 ${files.length} 张图片`, 'success');
+        
+        // 3秒后关闭进度条
+        setTimeout(() => {
+            showProgress(false);
+        }, 3000);
     } catch (error) {
         console.error('自动分类错误:', error);
         console.error('完整错误信息:', error);
         showStatus('❌ 自动分类失败：' + error.message, 'error');
+        showProgress(false);
     }
 }
 
@@ -394,6 +416,45 @@ function escapeHtml(text) {
         "'": '&#039;'
     };
     return text.replace(/[&<>"']/g, m => map[m]);
+}
+
+// 显示/隐藏进度条
+function showProgress(show) {
+    const progressOverlay = document.getElementById('progressOverlay');
+    if (show) {
+        progressOverlay.classList.add('show');
+    } else {
+        progressOverlay.classList.remove('show');
+    }
+}
+
+// 更新进度
+function updateProgress(percent, message = '', result = '') {
+    const progressOverlay = document.getElementById('progressOverlay');
+    const progressPercent = document.getElementById('progressPercent');
+    const progressMessage = document.getElementById('progressMessage');
+    const progressResult = document.getElementById('progressResult');
+    const progressCircle = document.querySelector('.progress-circle');
+    
+    // 更新百分比文本
+    progressPercent.textContent = percent + '%';
+    
+    // 更新进度圆的毬度（360度是一个圆）
+    const degree = (percent / 100) * 360;
+    progressCircle.style.setProperty('--progress', degree + 'deg');
+    
+    // 更新消息
+    if (message) {
+        progressMessage.textContent = message;
+    }
+    
+    // 如果是100%，显示结果
+    if (percent === 100 && result) {
+        progressResult.style.display = 'block';
+        progressResult.innerHTML = `<pre style="color: #333; margin: 0; white-space: pre-wrap; word-wrap: break-word;">${escapeHtml(result)}</pre>`;
+    } else {
+        progressResult.style.display = 'none';
+    }
 }
 
 // 初始化
