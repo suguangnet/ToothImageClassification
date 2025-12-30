@@ -192,6 +192,8 @@ async function classifyFiles(files) {
 
     // 显示进度条
     showProgress(true);
+    // 初始化进度条
+    updateProgress(0, '正在上传文件...', '', 0, files.length);
     showStatus('📤 正在上传图片...', 'info');
 
     try {
