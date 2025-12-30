@@ -453,12 +453,23 @@ function updateProgress(percent, message = '', result = '', currentFile = 0, tot
     
     // 更新消息 - 如果提供了文件总数，添加进度提示
     if (totalFiles > 0) {
-        // 下方添加"第X张/总共Y张"的提示
-        let messageContent = message || '正在处理中...';
-        // 使用innerHTML更新，然后强制刷新测量
-        let htmlContent = `<div style="margin-bottom: 8px;">${messageContent}</div><div style="font-size: 0.9em; color: #999;">📸 第 <span style="color: #667eea; font-weight: bold;">${currentFile}</span> 张 / 总共 <span style="color: #667eea; font-weight: bold;">${totalFiles}</span> 张</div>`;
-        progressMessage.innerHTML = htmlContent;
-        // 强制渲染 - 帮助浏览器退出批量更新模式
+        // 先清空元素内容
+        progressMessage.innerHTML = '';
+        
+        // 创建第一行消息
+        let div1 = document.createElement('div');
+        div1.style.marginBottom = '8px';
+        div1.textContent = message || '正在处理中...';
+        progressMessage.appendChild(div1);
+        
+        // 创建第二行文件计数
+        let div2 = document.createElement('div');
+        div2.style.fontSize = '0.9em';
+        div2.style.color = '#999';
+        div2.innerHTML = `📸 第 <span style="color: #667eea; font-weight: bold;">${currentFile}</span> 张 / 总共 <span style="color: #667eea; font-weight: bold;">${totalFiles}</span> 张`;
+        progressMessage.appendChild(div2);
+        
+        // 强制渲染
         progressMessage.offsetHeight;
     } else if (message) {
         progressMessage.textContent = message;
