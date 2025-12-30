@@ -444,13 +444,12 @@ function updateProgress(percent, message = '', result = '', currentFile = 0, tot
     progressCircle.style.setProperty('--progress', degree + 'deg');
     
     // 更新消息 - 如果提供了文件计数，添加进度提示
-    if (message) {
-        if (currentFile > 0 && totalFiles > 0) {
-            // 添加"第X张/总共Y张"的提示
-            progressMessage.innerHTML = `<div style="margin-bottom: 8px;">${message}</div><div style="font-size: 0.9em; color: #999;">📸 第 <span style="color: #667eea; font-weight: bold;">${currentFile}</span> 张 / 总共 <span style="color: #667eea; font-weight: bold;">${totalFiles}</span> 张</div>`;
-        } else {
-            progressMessage.textContent = message;
-        }
+    if (currentFile > 0 && totalFiles > 0) {
+        // 添加"第X张/总共Y张"的提示
+        let messageContent = message || '正在处理中...';
+        progressMessage.innerHTML = `<div style="margin-bottom: 8px;">${messageContent}</div><div style="font-size: 0.9em; color: #999;">📸 第 <span style="color: #667eea; font-weight: bold;">${currentFile}</span> 张 / 总共 <span style="color: #667eea; font-weight: bold;">${totalFiles}</span> 张</div>`;
+    } else if (message) {
+        progressMessage.textContent = message;
     }
     
     // 如果是100%，显示结果
