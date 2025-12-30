@@ -231,7 +231,7 @@ async function classifyFiles(files) {
         }
 
         // 更新进度为50%
-        updateProgress(50, '图片上传完成，正在分类...');
+        updateProgress(50, '图片上传完成，正在分类...', '', uploadedFiles.length, files.length);
         showStatus('🤖 正在进行自动分类...', 'info');
 
         // 第二步：构建分类请求
@@ -257,7 +257,7 @@ async function classifyFiles(files) {
         console.log('响应状态:', classifyResponse.status);
 
         // 更新进度为75%
-        updateProgress(75, '分类处理中...');
+        updateProgress(75, '分类处理中...', '', uploadedFiles.length, files.length);
 
         const classifyData = await classifyResponse.json();
         
