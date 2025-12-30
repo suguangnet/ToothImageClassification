@@ -438,6 +438,9 @@ function updateProgress(percent, message = '', result = '', currentFile = 0, tot
     const progressResult = document.getElementById('progressResult');
     const progressCircle = document.querySelector('.progress-circle');
     
+    // 调试信息
+    console.log(`updateProgress: ${percent}%, currentFile: ${currentFile}, totalFiles: ${totalFiles}, message: ${message}`);
+    
     // 更新百分比文本
     progressPercent.textContent = percent + '%';
     
