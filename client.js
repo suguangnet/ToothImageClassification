@@ -206,10 +206,6 @@ async function classifyFiles(files) {
             // 主动传正常的原始文件名（不会被错誤编码）
             formData.append('originalFilename', fileObj.file.name);
 
-            // 更新进度 - 添加当前文件数
-            const uploadProgress = Math.round((i / files.length) * 50);
-            updateProgress(uploadProgress, `正在上传文件...`, '', i + 1, files.length);
-
             const uploadResponse = await fetch(`${API_BASE_URL}/upload`, {
                 method: 'POST',
                 body: formData
