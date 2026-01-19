@@ -16,7 +16,7 @@ const CONFIG = {
     fileServerUrl: 'https://file-server.dev.chohotech.com',
     userId: 'gedengte-api',
     userGroup: 'APIClient',
-    zhToken: 'wkIdFgUFrI2nIKMfpYR9daTnHDJ8ZZVxJmRcI7tcRsZsu1JTbQ8Z3VT8uodsxS'
+    zhToken: 'wkIdFgUFrI2nIKMfpYR9daTnHDJ8ZZVxJmRcI7tcRsZsu1JTbQ8Z3VT8uodsAB'
 };
 
 // 分类映射
@@ -165,7 +165,7 @@ async function uploadToRemote(file, body) {
             baseUrl: 'https://workflow-api.dev.chohotech.com/workflow',
             userId: 'gedengte-api',
             userGroup: 'APIClient',
-            zhToken: 'wkIdFgUFrI2nIKMfpYR9daTnHDJ8ZZVxJmRcI7tcRsZsu1JTbQ8Z3VT8uodsxS'
+            zhToken: 'wkIdFgUFrI2nIKMfpYR9daTnHDJ8ZZVxJmRcI7tcRsZsu1JTbQ8Z3VT8uodsAB'
         };
 
         const fileStream = fs.readFileSync(file.path);
